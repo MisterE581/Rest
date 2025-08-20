@@ -1,0 +1,24 @@
+from .serializer import CategorySerializer, ProductSerializer, ProductImageSerializer
+from .models import Category, Product, ProductImage
+from rest_framework import viewsets, permissions
+from django_filters.rest_framework import DjangoFilterBackend
+from .filtres import ProductFiter
+from rest_framework.filters import SearchFilter, OrderingFilter
+
+
+class CategoryViewSet(viewsets.ModelViewSet):
+    queryset = Category.objects.all()
+    serializer_class = CategorySerializer
+
+class ProductViewSet(viewsets.ModelViewSet):
+    queryset = Product.objects.all()
+    serializer_class = ProductSerializer
+    filter_backends = [DjangoFilterBackend, SearchFilter, OrderingFilter]
+    filterset_class = ProductFiter
+    search_fields = ['product_name']
+    ordering_fields = ['price', ]
+    permission_classes = [permissions.IsAuthenticated]
+
+class ProductImageViewSet(viewsets.ModelViewSet):
+    queryset = ProductImage.objects.all()
+    serializer_class = ProductImageSerializer
